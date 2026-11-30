@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyage au cœur des courants littéraires — Site éducatif</title>
+  
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chargement des polices Google Fonts : Playfair Display pour les titres éditoriaux et Inter pour une lecture fluide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <!-- Configuration personnalisée de Tailwind pour la palette "Parchemin Jaunâtre" -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#FEFBEB',  // Jaune crème très doux (papier ancien)
+              100: '#FBF3D1', // Jaune parchemin clair
+              200: '#F4E4A8', // Jaune doré doux
+              300: '#E5CD7E', // Bordure ocre jaune
+              800: '#5C492E', // Brun doré foncé
+              900: '#362917', // Encre brune profonde
+            },
+            romantisme: {
+              DEFAULT: '#8B2635', // Bordeaux profond
+              light: '#FDF2F4',
+              border: '#E5B8C0',
+            },
+            realisme: {
+              DEFAULT: '#8C5319', // Ocre brun / Terre de Sienne dorée
+              light: '#FDF6EA',
+              border: '#E5C89B',
+            },
+            naturalisme: {
+              DEFAULT: '#2E4A3E', // Vert forêt ancien
+              light: '#F2F7F4',
+              border: '#B8D1C6',
+            },
+            gothique: {
+              DEFAULT: '#1D2D44', // Bleu nuit profond
+              light: '#F0F4F8',
+              border: '#BCCCDC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-parchment-50 text-parchment-900 font-sans antialiased selection:bg-romantisme selection:text-white">
+
+  <!-- Lien d'évitement pour l'accessibilité clavier -->
+  <a href="#contenu-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-parchment-900 focus:text-parchment-50 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg font-medium">
+    Aller directement au contenu principal
+  </a>
+
+  <!-- Barre de navigation supérieure fixe et responsive -->
+  <header class="sticky top-0 z-40 bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <!-- Logo / Titre du site -->
+        <a href="#accueil" class="flex items-center space-x-3 group focus:outline-none focus:ring-2 focus:ring-parchment-800 rounded-lg p-1">
+          <div class="w-9 h-9 rounded-lg bg-parchment-900 text-parchment-50 flex items-center justify-center font-serif font-bold text-xl shadow-sm group-hover:bg-romantisme transition-colors">
+            L
+          </div>
+          <div>
+            <span class="font-serif font-bold text-base sm:text-lg text-parchment-900 block leading-tight">Anthologie & Courants</span>
+            <span class="text-xs text-parchment-800 hidden sm:block">Dossier littéraire interactif</span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <a href="#romantisme" class="px-3 py-2 rounded-lg text-sm font-medium text-parchment-900 hover:bg-romantisme-light hover:text-romantisme focus:outline-none focus:ring-2 focus:ring-romantisme transition-colors">Romantisme</a>
+          <a href="#realisme" class="px-3 py-2 rounded-lg text-sm font-medium text-parchment-900 hover:bg-realisme-light hover:text-realisme focus:outline-none focus:ring-2 focus:ring-realisme transition-colors">Réalisme</a>
+          <a href="#naturalisme" class="px-3 py-2 rounded-lg text-sm font-medium text-parchment-900 hover:bg-naturalisme-light hover:text-naturalisme focus:outline-none focus:ring-2 focus:ring-naturalisme transition-colors">Naturalisme</a>
+          <a href="#gothique" class="px-3 py-2 rounded-lg text-sm font-medium text-parchment-900 hover:bg-gothique-light hover:text-gothique focus:outline-none focus:ring-2 focus:ring-gothique transition-colors">Gothique</a>
+          <span class="text-parchment-300 mx-1" aria-hidden="true">|</span>
+          <a href="#comparaison" class="px-3 py-2 rounded-lg text-sm font-semibold bg-parchment-200 text-parchment-900 hover:bg-parchment-300 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">Comparaison</a>
+          <a href="#demarche-ia" class="px-3 py-2 rounded-lg text-sm font-medium text-parchment-800 hover:bg-parchment-200 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">Démarche IA</a>
+        </nav>
+
+        <!-- Bouton menu mobile -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-lg text-parchment-900 hover:bg-parchment-200 focus:outline-none focus:ring-2 focus:ring-parchment-800">
+          <span class="sr-only">Ouvrir le menu de navigation</span>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile déroulant -->
+    <div id="mobile-menu" class="hidden md:hidden bg-parchment-100 border-b border-parchment-300 px-4 pt-2 pb-4 space-y-1">
+      <a href="#romantisme" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-romantisme hover:bg-romantisme-light">1. Le Romantisme</a>
+      <a href="#realisme" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-realisme hover:bg-realisme-light">2. Le Réalisme</a>
+      <a href="#naturalisme" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-naturalisme hover:bg-naturalisme-light">3. Le Naturalisme</a>
+      <a href="#gothique" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gothique hover:bg-gothique-light">4. Le Gothique littéraire</a>
+      <div class="border-t border-parchment-300 my-2 pt-2 space-y-1">
+        <a href="#comparaison" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-parchment-900 hover:bg-parchment-200">Tableau comparatif</a>
+        <a href="#conclusion" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-parchment-800 hover:bg-parchment-200">Conclusion</a>
+        <a href="#demarche-ia" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-parchment-800 hover:bg-parchment-200">Notre démarche avec l’IA</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal">
+    <!-- SECTION 1 : ACCUEIL -->
+    <section id="accueil" class="relative overflow-hidden bg-parchment-100 border-b border-parchment-300 py-14 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-parchment-200 text-parchment-800 border border-parchment-300 mb-5">
+            Dossier littéraire (XVIIIe – XIXe siècles)
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-parchment-900 tracking-tight leading-tight mb-6">
+            Voyage au cœur des courants littéraires
+          </h1>
+          <p class="text-base sm:text-lg text-parchment-800 leading-relaxed mb-8">
+            Les œuvres littéraires reflètent les idées, les émotions et les bouleversements de leur époque. Découvrir un courant ou un genre permet de comprendre comment les écrivains regardent le monde et la société.
+          </p>
+        </div>
+
+        <!-- Distinction méthodologique importante -->
+        <div class="max-w-3xl mx-auto bg-parchment-50 border border-parchment-300 rounded-xl p-4 sm:p-5 mb-12 shadow-sm flex items-start gap-3.5">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-parchment-200 text-parchment-900 flex items-center justify-center font-serif font-bold text-sm mt-0.5" aria-hidden="true">
+            i
+          </div>
+          <p class="text-sm text-parchment-800 leading-relaxed">
+            <strong class="text-parchment-900">À distinguer :</strong> Le <strong>romantisme</strong>, le <strong>réalisme</strong> et le <strong>naturalisme</strong> sont des <em>mouvements littéraires</em> (liés à une époque), tandis que le <strong>gothique</strong> est un <em>genre littéraire</em> défini par son atmosphère et ses motifs.
+          </p>
+        </div>
+
+        <!-- Quatre cartes de navigation vers les sections -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Carte 1 : Romantisme -->
+          <a href="#romantisme" class="group bg-parchment-50 rounded-2xl p-6 border-2 border-parchment-200 hover:border-romantisme shadow-sm hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-romantisme">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-romantisme-light text-romantisme">Mouvement</span>
+                <span class="text-xs font-medium text-parchment-800">1re moitié du XIXe s.</span>
+              </div>
+              <h2 class="font-serif text-2xl font-bold text-romantisme mb-2 group-hover:underline">Le Romantisme</h2>
+              <p class="text-sm text-parchment-800 leading-relaxed">
+                L’exaltation du « moi », des passions, de la nature et de la liberté face aux règles classiques.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-parchment-200 flex items-center text-sm font-semibold text-romantisme">
+              Explorer le romantisme
+              <span class="ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Carte 2 : Réalisme -->
+          <a href="#realisme" class="group bg-parchment-50 rounded-2xl p-6 border-2 border-parchment-200 hover:border-realisme shadow-sm hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-realisme">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-realisme-light text-realisme">Mouvement</span>
+                <span class="text-xs font-medium text-parchment-800">Milieu du XIXe s.</span>
+              </div>
+              <h2 class="font-serif text-2xl font-bold text-realisme mb-2 group-hover:underline">Le Réalisme</h2>
+              <p class="text-sm text-parchment-800 leading-relaxed">
+                L’observation fidèle de la société contemporaine, du quotidien et des milieux sociaux.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-parchment-200 flex items-center text-sm font-semibold text-realisme">
+              Explorer le réalisme
+              <span class="ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Carte 3 : Naturalisme -->
+          <a href="#naturalisme" class="group bg-parchment-50 rounded-2xl p-6 border-2 border-parchment-200 hover:border-naturalisme shadow-sm hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-naturalisme">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-naturalisme-light text-naturalisme">Mouvement</span>
+                <span class="text-xs font-medium text-parchment-800">Fin du XIXe s.</span>
+              </div>
+              <h2 class="font-serif text-2xl font-bold text-naturalisme mb-2 group-hover:underline">Le Naturalisme</h2>
+              <p class="text-sm text-parchment-800 leading-relaxed">
+                L’approche scientifique du roman : étude du déterminisme, de l’hérédité et du milieu social.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-parchment-200 flex items-center text-sm font-semibold text-naturalisme">
+              Explorer le naturalisme
+              <span class="ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Carte 4 : Gothique littéraire -->
+          <a href="#gothique" class="group bg-parchment-50 rounded-2xl p-6 border-2 border-parchment-200 hover:border-gothique shadow-sm hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-gothique">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-gothique-light text-gothique">Genre littéraire</span>
+                <span class="text-xs font-medium text-parchment-800">Dès la fin du XVIIIe s.</span>
+              </div>
+              <h2 class="font-serif text-2xl font-bold text-gothique mb-2 group-hover:underline">Le Gothique</h2>
+              <p class="text-sm text-parchment-800 leading-relaxed">
+                Le mystère, l’inquiétude, les lieux isolés et les frontières troublantes entre raison et surnaturel.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-parchment-200 flex items-center text-sm font-semibold text-gothique">
+              Explorer le gothique
+              <span class="ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2A : LE ROMANTISME                                            -->
+    <!-- ===================================================================== -->
+    <section id="romantisme" class="scroll-mt-24 py-16 sm:py-20 border-b border-parchment-300 bg-parchment-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-romantisme text-white">Mouvement littéraire</span>
+          <span class="text-sm font-semibold text-romantisme">Fin XVIIIe siècle – Première moitié du XIXe siècle</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-900 mb-8">1. Le Romantisme</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Colonne principale (Textes) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-romantisme mb-2">Définition et contexte</h3>
+              <p class="text-parchment-900 leading-relaxed">
+                Né en Europe après la Révolution française, le <strong>romantisme</strong> s’épanouit en France dans les années 1820-1840. Face aux bouleversements politiques et au <em>« mal du siècle »</em>, les auteurs rejettent les règles classiques pour libérer l’émotion et l’imagination.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-romantisme mb-3">Thèmes principaux</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Expression du « moi » :</strong> passions, mélancolie et sensibilité intime.</li>
+                  <li><strong>Nature refuge :</strong> paysages sauvages reflétant les états d’âme.</li>
+                  <li><strong>Liberté et évasion :</strong> rejet des règles, goût du Moyen Âge et engagement social.</li>
+                </ul>
+              </div>
+
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-romantisme mb-3">Procédés d’écriture</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Lyrisme :</strong> emploi du « je », exclamations et interrogations.</li>
+                  <li><strong>Images fortes :</strong> métaphores et personnifications de la nature.</li>
+                  <li><strong>Contrastes :</strong> antithèses marquées (ombre/lumière, sublime/grotesque).</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Encadré À retenir -->
+            <div class="bg-romantisme-light border-l-4 border-romantisme rounded-r-xl p-5">
+              <h3 class="font-serif text-lg font-bold text-romantisme mb-1.5">À retenir</h3>
+              <p class="text-sm sm:text-base text-parchment-900 leading-relaxed">
+                Le romantisme place le <strong>cœur, la nature et la liberté</strong> au centre de la littérature.
+              </p>
+            </div>
+          </div>
+
+          <!-- Colonne latérale (Illustration + Auteurs) -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Illustration SVG accessible avec légende -->
+            <figure class="bg-white rounded-2xl border border-parchment-200 p-4 shadow-sm">
+              <svg viewBox="0 0 400 220" class="w-full h-auto rounded-xl bg-romantisme-light" role="img" aria-labelledby="titre-svg-romantisme desc-svg-romantisme">
+                <title id="titre-svg-romantisme">Illustration évocatrice du romantisme</title>
+                <desc id="desc-svg-romantisme">Paysage crépusculaire composé de montagnes lointaines, d'un lac calme reflétant la lune et d'un promontoire rocheux illustrant la contemplation romantique de la nature.</desc>
+                <defs>
+                  <linearGradient id="cielRomantique" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4A1525" />
+                    <stop offset="55%" stop-color="#8B2635" />
+                    <stop offset="100%" stop-color="#E5A99C" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="145" fill="url(#cielRomantique)" />
+                <circle cx="285" cy="55" r="22" fill="#FDF2F4" opacity="0.9" />
+                <!-- Montagnes -->
+                <polygon points="0,145 95,75 190,145" fill="#5D1B2A" opacity="0.7" />
+                <polygon points="130,145 245,65 360,145" fill="#3D101B" opacity="0.85" />
+                <!-- Lac -->
+                <rect y="145" width="400" height="75" fill="#2C0B13" />
+                <ellipse cx="285" cy="175" rx="35" ry="4" fill="#FDF2F4" opacity="0.35" />
+                <ellipse cx="285" cy="190" rx="22" ry="3" fill="#FDF2F4" opacity="0.25" />
+                <!-- Promontoire et silhouette stylisée -->
+                <path d="M0,220 L0,165 Q65,155 110,185 L140,220 Z" fill="#1A060B" />
+                <circle cx="72" cy="146" r="5" fill="#1A060B" />
+                <path d="M66,166 L68,152 L76,152 L79,166 Z" fill="#1A060B" />
+              </svg>
+              <figcaption class="mt-3 text-xs text-parchment-800 italic">
+                La contemplation d’une nature grandiose et mélancolique : un motif emblématique de la sensibilité romantique.
+              </figcaption>
+            </figure>
+
+            <!-- Auteurs et œuvres -->
+            <div class="bg-white rounded-2xl border border-parchment-200 p-6 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-parchment-900 mb-4 pb-2 border-b border-parchment-200">Auteurs et œuvres majeurs</h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex flex-col">
+                  <span class="font-bold text-romantisme">Victor Hugo</span>
+                  <span class="text-parchment-800"><em>Les Misérables</em> (roman social et épique), <em>Hernani</em> (drame romantique)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-romantisme">Alphonse de Lamartine</span>
+                  <span class="text-parchment-800"><em>Méditations poétiques</em> (recueil fondateur du lyrisme)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-romantisme">Alfred de Musset</span>
+                  <span class="text-parchment-800"><em>Lorenzaccio</em> (drame historique et psychologique)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-romantisme">George Sand</span>
+                  <span class="text-parchment-800"><em>La Mare au Diable</em> (roman champêtre et idéaliste)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2B : LE RÉALISME                                              -->
+    <!-- ===================================================================== -->
+    <section id="realisme" class="scroll-mt-24 py-16 sm:py-20 border-b border-parchment-300 bg-parchment-100/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-realisme text-white">Mouvement littéraire</span>
+          <span class="text-sm font-semibold text-realisme">Milieu du XIXe siècle (années 1830 – 1870)</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-900 mb-8">2. Le Réalisme</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Colonne principale -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-realisme mb-2">Définition et contexte</h3>
+              <p class="text-parchment-900 leading-relaxed">
+                Au milieu du XIXe siècle, avec l’essor de la bourgeoisie et de l’industrie, le <strong>réalisme</strong> s’oppose aux rêveries romantiques. Son objectif est de peindre la société et la vie quotidienne telles qu’elles sont, avec vérité et vraisemblance.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-realisme mb-3">Thèmes principaux</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Étude des mœurs :</strong> portrait fidèle des différentes classes sociales.</li>
+                  <li><strong>Personnages ordinaires :</strong> héros confrontés à l’argent, au mariage et à l’ambition.</li>
+                  <li><strong>Vraisemblance :</strong> ancrage dans des lieux réels et une époque contemporaine.</li>
+                </ul>
+              </div>
+
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-realisme mb-3">Procédés d’écriture</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Descriptions précises :</strong> décors, vêtements et objets révélant le rang social.</li>
+                  <li><strong>Vocabulaire exact :</strong> termes techniques, financiers ou du quotidien.</li>
+                  <li><strong>Objectivité :</strong> narrateur discret et usage du discours indirect libre.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Encadré À retenir -->
+            <div class="bg-realisme-light border-l-4 border-realisme rounded-r-xl p-5">
+              <h3 class="font-serif text-lg font-bold text-realisme mb-1.5">À retenir</h3>
+              <p class="text-sm sm:text-base text-parchment-900 leading-relaxed">
+                Le réalisme cherche à <strong>« faire vrai »</strong> en observant le quotidien et les rapports sociaux sans les embellir.
+              </p>
+            </div>
+          </div>
+
+          <!-- Colonne latérale -->
+          <div class="lg:col-span-5 space-y-6">
+            <figure class="bg-white rounded-2xl border border-parchment-200 p-4 shadow-sm">
+              <svg viewBox="0 0 400 220" class="w-full h-auto rounded-xl bg-realisme-light" role="img" aria-labelledby="titre-svg-realisme desc-svg-realisme">
+                <title id="titre-svg-realisme">Illustration évocatrice du réalisme</title>
+                <desc id="desc-svg-realisme">Composition représentant un bureau d'écrivain du XIXe siècle avec un carnet d'observation ouvert, un encrier et une fenêtre donnant sur les toits d'une ville.</desc>
+                <rect width="400" height="220" fill="#EFE4D6" />
+                <!-- Fenêtre sur la ville -->
+                <rect x="40" y="25" width="140" height="120" rx="4" fill="#D5E0E5" stroke="#7A4928" stroke-width="4" />
+                <polygon points="42,143 42,95 75,75 110,95 110,143" fill="#9E7B66" />
+                <polygon points="105,143 105,85 140,68 178,88 178,143" fill="#7A4928" />
+                <line x1="110" y1="25" x2="110" y2="145" stroke="#7A4928" stroke-width="3" />
+                <line x1="40" y1="85" x2="180" y2="85" stroke="#7A4928" stroke-width="3" />
+                <!-- Table et carnet d'observation -->
+                <rect x="0" y="155" width="400" height="65" fill="#7A4928" />
+                <polygon points="160,185 260,170 340,195 240,210" fill="#FDFBF7" stroke="#4A3B32" stroke-width="1.5" />
+                <line x1="250" y1="172" x2="245" y2="208" stroke="#BCA896" stroke-width="1.5" />
+                <!-- Encrier -->
+                <rect x="315" y="152" width="24" height="20" rx="3" fill="#2C221E" />
+                <path d="M327,152 Q342,125 358,112" stroke="#4A3B32" stroke-width="2.5" fill="none" />
+              </svg>
+              <figcaption class="mt-3 text-xs text-parchment-800 italic">
+                L’observation minutieuse du cadre urbain et social : l’écrivain travaille comme un peintre ou un historien des mœurs.
+              </figcaption>
+            </figure>
+
+            <div class="bg-white rounded-2xl border border-parchment-200 p-6 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-parchment-900 mb-4 pb-2 border-b border-parchment-200">Auteurs et œuvres majeurs</h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex flex-col">
+                  <span class="font-bold text-realisme">Honoré de Balzac</span>
+                  <span class="text-parchment-800"><em>Le Père Goriot</em>, <em>La Comédie humaine</em> (fresque monumentale de la société française)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-realisme">Gustave Flaubert</span>
+                  <span class="text-parchment-800"><em>Madame Bovary</em> (critique des illusions romantiques face au quotidien provincial)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-realisme">Stendhal</span>
+                  <span class="text-parchment-800"><em>Le Rouge et le Noir</em> (chronique sociale et politique sous la Restauration)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-realisme">Guy de Maupassant</span>
+                  <span class="text-parchment-800"><em>Une vie</em> (récit sobre et lucide d’une existence désenchantée)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2C : LE NATURALISME                                           -->
+    <!-- ===================================================================== -->
+    <section id="naturalisme" class="scroll-mt-24 py-16 sm:py-20 border-b border-parchment-300 bg-parchment-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-naturalisme text-white">Mouvement littéraire</span>
+          <span class="text-sm font-semibold text-naturalisme">Fin du XIXe siècle (années 1870 – 1890)</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-900 mb-8">3. Le Naturalisme</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Colonne principale -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-naturalisme mb-2">Définition et contexte</h3>
+              <p class="text-parchment-900 leading-relaxed">
+                Mené par Émile Zola à la fin du XIXe siècle, le <strong>naturalisme</strong> prolonge le réalisme en s’inspirant des sciences et de la médecine. L’écrivain étudie comment le <strong>milieu social</strong> et l’<strong>hérédité</strong> déterminent le destin des individus dans une société industrielle.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-naturalisme mb-3">Thèmes principaux</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Déterminisme :</strong> poids des origines familiales et de l’environnement.</li>
+                  <li><strong>Milieux populaires :</strong> exploration du monde ouvrier, de la mine et de la misère.</li>
+                  <li><strong>Enquête de terrain :</strong> documentation rigoureuse avant l’écriture du roman.</li>
+                </ul>
+              </div>
+
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-naturalisme mb-3">Procédés d’écriture</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Descriptions détaillées :</strong> attention aux corps, aux sensations et aux foules.</li>
+                  <li><strong>Langue authentique :</strong> intégration du parler populaire, de l’argot et des métiers.</li>
+                  <li><strong>Dimension épique :</strong> lieux (mine, usine) personnifiés comme des forces vivantes.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Encadré À retenir -->
+            <div class="bg-naturalisme-light border-l-4 border-naturalisme rounded-r-xl p-5">
+              <h3 class="font-serif text-lg font-bold text-naturalisme mb-1.5">À retenir</h3>
+              <p class="text-sm sm:text-base text-parchment-900 leading-relaxed">
+                Le naturalisme applique une <strong>démarche d’enquête</strong> pour montrer l’influence du <strong>milieu</strong> et de <strong>l’hérédité</strong> sur l’être humain.
+              </p>
+            </div>
+          </div>
+
+          <!-- Colonne latérale -->
+          <div class="lg:col-span-5 space-y-6">
+            <figure class="bg-white rounded-2xl border border-parchment-200 p-4 shadow-sm">
+              <svg viewBox="0 0 400 220" class="w-full h-auto rounded-xl bg-naturalisme-light" role="img" aria-labelledby="titre-svg-naturalisme desc-svg-naturalisme">
+                <title id="titre-svg-naturalisme">Illustration évocatrice du naturalisme</title>
+                <desc id="desc-svg-naturalisme">Silhouette d'un chevalement minier et de bâtiments industriels sous un ciel brumeux, évoquant l'enquête sociale et le monde ouvrier étudiés par les naturalistes.</desc>
+                <rect width="400" height="220" fill="#DCE6E1" />
+                <!-- Fumées et ciel industriel -->
+                <circle cx="130" cy="55" r="26" fill="#B8C9C1" opacity="0.7" />
+                <circle cx="155" cy="45" r="32" fill="#B8C9C1" opacity="0.6" />
+                <circle cx="185" cy="38" r="28" fill="#B8C9C1" opacity="0.5" />
+                <!-- Cheminée et bâtiments -->
+                <rect x="115" y="75" width="18" height="105" fill="#2E4A3E" />
+                <rect x="65" y="125" width="90" height="55" fill="#3D5E50" />
+                <!-- Chevalement de mine stylisé -->
+                <line x1="230" y1="180" x2="265" y2="65" stroke="#1D3229" stroke-width="5" />
+                <line x1="300" y1="180" x2="265" y2="65" stroke="#1D3229" stroke-width="5" />
+                <line x1="242" y1="135" x2="288" y2="135" stroke="#1D3229" stroke-width="4" />
+                <circle cx="265" cy="65" r="14" fill="none" stroke="#1D3229" stroke-width="4" />
+                <!-- Sol -->
+                <rect x="0" y="180" width="400" height="40" fill="#1D3229" />
+              </svg>
+              <figcaption class="mt-3 text-xs text-parchment-800 italic">
+                Le monde industriel et ouvrier au cœur de l’enquête littéraire : comprendre l’influence directe du milieu sur les individus.
+              </figcaption>
+            </figure>
+
+            <div class="bg-white rounded-2xl border border-parchment-200 p-6 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-parchment-900 mb-4 pb-2 border-b border-parchment-200">Auteurs et œuvres majeurs</h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex flex-col">
+                  <span class="font-bold text-naturalisme">Émile Zola</span>
+                  <span class="text-parchment-800"><em>Germinal</em>, <em>Les Rougon-Macquart</em> (« Histoire naturelle et sociale d’une famille sous le Second Empire »)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-naturalisme">Joris-Karl Huysmans</span>
+                  <span class="text-parchment-800"><em>Les Sœurs Vatard</em> (peinture naturaliste de la vie d’ouvrières parisiennes)</span>
+                </li>
+                <li class="flex flex-col bg-naturalisme-light/70 p-3 rounded-lg border border-naturalisme-border">
+                  <span class="font-bold text-naturalisme">Guy de Maupassant (nuance importante)</span>
+                  <span class="text-parchment-800 mt-0.5">Principalement associé au <strong>réalisme</strong>, Maupassant a toutefois été fortement influencé par le naturalisme (disciple de Flaubert, il a participé aux <em>Soirées de Médan</em> aux côtés de Zola).</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2D : LE GOTHIQUE LITTÉRAIRE                                   -->
+    <!-- ===================================================================== -->
+    <section id="gothique" class="scroll-mt-24 py-16 sm:py-20 border-b border-parchment-300 bg-parchment-100/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gothique text-white">Genre littéraire</span>
+          <span class="text-sm font-semibold text-gothique">Apparu à la fin du XVIIIe siècle (développement au XIXe siècle)</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-900 mb-8">4. Le Gothique littéraire</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Colonne principale -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-gothique mb-2">Définition et contexte</h3>
+              <p class="text-parchment-900 leading-relaxed">
+                Apparu en Angleterre à la fin du XVIIIe siècle, le <strong>gothique littéraire</strong> est un <strong>genre</strong> qui réagit au tout-rationnel des Lumières. Il explore l’inquiétude, les secrets enfouis, le surnaturel et les limites de la raison humaine.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-gothique mb-3">Thèmes principaux</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Lieux isolés et sombres :</strong> châteaux en ruines, abbayes, souterrains et manoirs.</li>
+                  <li><strong>Peur et surnaturel :</strong> fantômes, créatures, malédictions et secrets de famille.</li>
+                  <li><strong>Limites de la raison :</strong> doute face à l’inexplicable et trouble psychologique.</li>
+                </ul>
+              </div>
+
+              <div class="bg-parchment-50/80 p-5 rounded-xl border border-parchment-300 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-gothique mb-3">Procédés d’écriture</h3>
+                <ul class="space-y-2 text-sm text-parchment-900 list-disc pl-5">
+                  <li><strong>Atmosphère angoissante :</strong> jeux d’ombres, nuits orageuses et bruits inquiétants.</li>
+                  <li><strong>Suspense :</strong> révélation progressive des mystères et tension narrative.</li>
+                  <li><strong>Récits enchâssés :</strong> lettres et journaux intimes renforçant le trouble.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Encadré À retenir -->
+            <div class="bg-gothique-light border-l-4 border-gothique rounded-r-xl p-5">
+              <h3 class="font-serif text-lg font-bold text-gothique mb-1.5">À retenir</h3>
+              <p class="text-sm sm:text-base text-parchment-900 leading-relaxed">
+                Né à la fin du XVIIIe siècle, le gothique est un <strong>genre du mystère et de la peur</strong> qui met à l’épreuve la raison dans des décors sombres.
+              </p>
+            </div>
+          </div>
+
+          <!-- Colonne latérale -->
+          <div class="lg:col-span-5 space-y-6">
+            <figure class="bg-white rounded-2xl border border-parchment-200 p-4 shadow-sm">
+              <svg viewBox="0 0 400 220" class="w-full h-auto rounded-xl bg-gothique-light" role="img" aria-labelledby="titre-svg-gothique desc-svg-gothique">
+                <title id="titre-svg-gothique">Illustration évocatrice du gothique littéraire</title>
+                <desc id="desc-svg-gothique">Arche architecturale en ogive s'ouvrant sur un ciel nocturne étoilé et un croissant de lune, évoquant l'atmosphère mystérieuse et élégante du genre gothique.</desc>
+                <rect width="400" height="220" fill="#1D2D44" />
+                <!-- Étoiles subtiles -->
+                <circle cx="175" cy="55" r="1.5" fill="#F0F4F8" opacity="0.8" />
+                <circle cx="225" cy="45" r="2" fill="#F0F4F8" opacity="0.9" />
+                <circle cx="215" cy="95" r="1.5" fill="#F0F4F8" opacity="0.7" />
+                <!-- Croissant de lune -->
+                <path d="M195,62 A18,18 0 1,0 215,82 A14,14 0 1,1 195,62 Z" fill="#F7F2E7" />
+                <!-- Arche en ogive (architecture gothique) -->
+                <path d="M0,0 L400,0 L400,220 L280,220 L280,125 Q280,55 200,25 Q120,55 120,125 L120,220 L0,220 Z" fill="#0F1926" />
+                <!-- Bordure lumineuse de l'ogive -->
+                <path d="M120,220 L120,125 Q120,55 200,25 Q280,55 280,125 L280,220" fill="none" stroke="#627D98" stroke-width="2.5" />
+                <!-- Brume au sol -->
+                <ellipse cx="200" cy="212" rx="95" ry="12" fill="#BCCCDC" opacity="0.2" />
+              </svg>
+              <figcaption class="mt-3 text-xs text-parchment-800 italic">
+                L’architecture ancienne, la nuit et le mystère : un décor symbolique où la raison vacille face à l’inconnu.
+              </figcaption>
+            </figure>
+
+            <div class="bg-white rounded-2xl border border-parchment-200 p-6 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-parchment-900 mb-4 pb-2 border-b border-parchment-200">Auteurs et œuvres majeurs</h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex flex-col">
+                  <span class="font-bold text-gothique">Horace Walpole</span>
+                  <span class="text-parchment-800"><em>Le Château d’Otrante</em> (1764 — considéré comme le premier roman gothique)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-gothique">Mary Shelley</span>
+                  <span class="text-parchment-800"><em>Frankenstein</em> (alliance du roman gothique et de la réflexion sur les limites de la science)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-gothique">Edgar Allan Poe</span>
+                  <span class="text-parchment-800">Nouvelles fantastiques et récits macabres (exploration de l’angoisse psychologique et de l’étrange)</span>
+                </li>
+                <li class="flex flex-col">
+                  <span class="font-bold text-gothique">Bram Stoker</span>
+                  <span class="text-parchment-800"><em>Dracula</em> (roman épistolaire emblématique du mythe vampirique)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3 : COMPARAISON INTERACTIVE                                   -->
+    <!-- ===================================================================== -->
+    <section id="comparaison" class="scroll-mt-24 py-16 sm:py-20 border-b border-parchment-300 bg-parchment-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-parchment-200 text-parchment-800 mb-3">
+            Synthèse et analyse
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-900 mb-4">
+            Comparer les quatre approches littéraires
+          </h2>
+          <p class="text-parchment-800 leading-relaxed">
+            Pour bien distinguer ces courants et ce genre, interrogeons-les à partir de quatre questions simples. Vous pouvez filtrer par question ci-dessous ou consulter le tableau récapitulatif complet.
+          </p>
+        </div>
+
+        <!-- Filtres interactifs par question (accessible au clavier et tactile) -->
+        <div role="group" aria-label="Filtrer la comparaison par question" class="flex flex-wrap gap-2 mb-8">
+          <button type="button" data-filter="all" class="filter-btn active-filter px-4 py-2.5 rounded-xl text-sm font-semibold bg-parchment-900 text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-parchment-900 transition-colors">
+            Toutes les questions
+          </button>
+          <button type="button" data-filter="q1" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-parchment-900 border border-parchment-300 hover:bg-parchment-100 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">
+            1. Place des sentiments
+          </button>
+          <button type="button" data-filter="q2" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-parchment-900 border border-parchment-300 hover:bg-parchment-100 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">
+            2. Représentation de la société
+          </button>
+          <button type="button" data-filter="q3" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-parchment-900 border border-parchment-300 hover:bg-parchment-100 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">
+            3. Milieu et hérédité
+          </button>
+          <button type="button" data-filter="q4" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-parchment-900 border border-parchment-300 hover:bg-parchment-100 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">
+            4. Peur et mystère
+          </button>
+        </div>
+
+        <!-- Tableau comparatif responsive -->
+        <div class="overflow-x-auto bg-white rounded-2xl border border-parchment-300 shadow-sm">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="border-b-2 border-parchment-300 bg-parchment-100">
+                <th scope="col" class="py-4 px-5 font-serif text-base font-bold text-parchment-900 w-1/5">Questions clés</th>
+                <th scope="col" class="py-4 px-5 font-serif text-base font-bold text-romantisme w-1/5">
+                  Romantisme
+                  <span class="block font-sans text-xs font-normal text-parchment-800">Mouvement</span>
+                </th>
+                <th scope="col" class="py-4 px-5 font-serif text-base font-bold text-realisme w-1/5">
+                  Réalisme
+                  <span class="block font-sans text-xs font-normal text-parchment-800">Mouvement</span>
+                </th>
+                <th scope="col" class="py-4 px-5 font-serif text-base font-bold text-naturalisme w-1/5">
+                  Naturalisme
+                  <span class="block font-sans text-xs font-normal text-parchment-800">Mouvement</span>
+                </th>
+                <th scope="col" class="py-4 px-5 font-serif text-base font-bold text-gothique w-1/5">
+                  Gothique littéraire
+                  <span class="block font-sans text-xs font-normal text-parchment-800">Genre littéraire</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-parchment-200 text-sm text-parchment-900">
+              <!-- Question 1 -->
+              <tr data-question="q1" class="comparison-row hover:bg-parchment-50/80 transition-colors">
+                <th scope="row" class="py-4 px-5 font-semibold text-parchment-900 bg-parchment-50/50 align-top">
+                  Quelle place les sentiments occupent-ils ?
+                </th>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-romantisme">Centrale :</strong> l’expression du « moi », la passion, la mélancolie et l’enthousiasme sont le moteur de l’œuvre.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-realisme">Secondaire et analysée :</strong> les sentiments sont observés avec distance, souvent confrontés aux réalités matérielles et sociales.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-naturalisme">Subordonnée au corps :</strong> les émotions sont envisagées comme des réactions physiologiques ou nerveuses liées au tempérament.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-gothique">Intense et trouble :</strong> prédominance de l’angoisse, de l’effroi, de la fascination et du tourment intérieur.
+                </td>
+              </tr>
+
+              <!-- Question 2 -->
+              <tr data-question="q2" class="comparison-row hover:bg-parchment-50/80 transition-colors">
+                <th scope="row" class="py-4 px-5 font-semibold text-parchment-900 bg-parchment-50/50 align-top">
+                  Comment la société est-elle représentée ?
+                </th>
+                <td class="py-4 px-5 align-top">
+                  Souvent perçue comme contraignante pour l’individu sensible, ou engagée dans une quête d’idéal politique et humain.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-realisme">Avec précision et vraisemblance :</strong> peinture fidèle des classes sociales, de la bourgeoisie, de la province et du quotidien.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-naturalisme">Comme un terrain d’enquête :</strong> observation documentée de toutes les strates sociales, y compris les milieux ouvriers et défavorisés.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  Mise à distance au profit de lieux isolés ou anciens (châteaux, abbayes), même si les secrets familiaux reflètent parfois des tensions sociales.
+                </td>
+              </tr>
+
+              <!-- Question 3 -->
+              <tr data-question="q3" class="comparison-row hover:bg-parchment-50/80 transition-colors">
+                <th scope="row" class="py-4 px-5 font-semibold text-parchment-900 bg-parchment-50/50 align-top">
+                  Le milieu et l’hérédité influencent-ils les personnages ?
+                </th>
+                <td class="py-4 px-5 align-top">
+                  Peu : le héros romantique se définit surtout par son âme singulière, sa sensibilité ou sa révolte personnelle.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-realisme">Oui, le milieu joue un rôle clé :</strong> l’éducation, la fortune et le cadre de vie façonnent les ambitions et les choix des personnages.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-naturalisme">Oui, c’est le principe fondamental :</strong> l’hérédité biologique et le milieu déterminent directement le destin des individus.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  Le poids du passé prend plutôt la forme d’une malédiction familiale, d’un secret ancien ou d’un lieu hanté que d’une loi scientifique.
+                </td>
+              </tr>
+
+              <!-- Question 4 -->
+              <tr data-question="q4" class="comparison-row hover:bg-parchment-50/80 transition-colors">
+                <th scope="row" class="py-4 px-5 font-semibold text-parchment-900 bg-parchment-50/50 align-top">
+                  La peur et le mystère sont-ils importants ?
+                </th>
+                <td class="py-4 px-5 align-top">
+                  Présents ponctuellement à travers le goût pour le mystère de la destinée, l’au-delà ou certaines atmosphères nocturnes.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-realisme">Non :</strong> le réalisme privilégie la logique rationnelle, le quotidien observable et rejette le surnaturel.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-naturalisme">Non :</strong> les phénomènes s’expliquent par la science, la médecine et les conditions sociales, sans intervention surnaturelle.
+                </td>
+                <td class="py-4 px-5 align-top">
+                  <strong class="text-gothique">Essentiels :</strong> la peur, le suspense, les secrets et le surnaturel sont au cœur même de l’esthétique du genre.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4 : CONCLUSION                                                -->
+    <!-- ===================================================================== -->
+    <section id="conclusion" class="scroll-mt-24 py-16 sm:py-20 border-b border-parchment-300 bg-parchment-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-parchment-200 text-parchment-800 mb-3">
+          Synthèse finale
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-900 mb-6">
+          Conclusion : quatre regards sur l’être humain et le monde
+        </h2>
+        <div class="space-y-4 text-base sm:text-lg text-parchment-900 leading-relaxed text-left sm:text-center">
+          <p>
+            De la fin du XVIIIe à la fin du XIXe siècle, ces quatre approches offrent des regards complémentaires : le <strong>gothique</strong> sonde la peur et le mystère, tandis que le <strong>romantisme</strong> libère les sentiments et l’imagination.
+          </p>
+          <p>
+            En réaction, le <strong>réalisme</strong> peint la société avec fidélité, avant que le <strong>naturalisme</strong> n’analyse scientifiquement le poids du milieu et de l’hérédité.
+          </p>
+          <p class="font-medium text-parchment-800 pt-2">
+            Il ne vous reste plus qu’à ouvrir ces œuvres pour en explorer toute la richesse !
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="#accueil" class="px-5 py-3 rounded-xl bg-parchment-900 text-parchment-50 text-sm font-semibold hover:bg-romantisme focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-parchment-900 transition-colors">
+            Revenir en haut de la page
+          </a>
+          <a href="#demarche-ia" class="px-5 py-3 rounded-xl bg-white text-parchment-900 border border-parchment-300 text-sm font-semibold hover:bg-parchment-200 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">
+            Consulter notre démarche avec l’IA ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5 : DÉMARCHE DE CRÉATION AVEC L'IA (ÉDITABLE PAR LES ÉLÈVES)  -->
+    <!-- ===================================================================== -->
+    <section id="demarche-ia" class="scroll-mt-24 py-16 sm:py-20 bg-parchment-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl border-2 border-parchment-300 p-6 sm:p-10 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-parchment-200 mb-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-parchment-200 text-parchment-900 mb-2">
+                Transparence & Esprit critique
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parchment-900">
+                Notre démarche avec l’IA
+              </h2>
+            </div>
+            <!-- Boutons d'action pour les élèves (Sauvegarde locale / Copie) -->
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="save-notes-btn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-parchment-900 text-white hover:bg-parchment-800 focus:outline-none focus:ring-2 focus:ring-parchment-900 transition-colors">
+                Enregistrer nos notes
+              </button>
+              <button type="button" id="copy-notes-btn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-parchment-100 text-parchment-900 border border-parchment-300 hover:bg-parchment-200 focus:outline-none focus:ring-2 focus:ring-parchment-800 transition-colors">
+                Copier le bilan
+              </button>
+            </div>
+          </div>
+
+          <!-- Message de confirmation discret (remplace alert()) -->
+          <div id="status-banner" role="status" aria-live="polite" class="hidden mb-6 px-4 py-3 rounded-xl bg-naturalisme-light border border-naturalisme-border text-naturalisme text-sm font-medium">
+          </div>
+
+          <p class="text-sm text-parchment-800 leading-relaxed mb-8 bg-parchment-100 p-4 rounded-xl border border-parchment-300">
+            <strong>Consigne :</strong> Complétez les champs ci-dessous avec les outils utilisés, vos sources de vérification et vos modifications personnelles avant votre présentation.
+          </p>
+
+          <div class="space-y-6">
+            <!-- Bloc 1 : Rôle confié à l'IA -->
+            <div class="p-5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <h3 class="font-serif text-lg font-bold text-parchment-900 mb-2">1. Le rôle confié à l’IA et la formulation du prompt</h3>
+              <p class="text-sm text-parchment-800 mb-3">
+                Dans ce projet, l’IA a été sollicitée pour structurer le plan du site, synthétiser les caractéristiques des courants littéraires, proposer une mise en page éditoriale accessible et générer le code HTML/CSS de l’interface.
+              </p>
+              <label for="champ-outils" class="block text-xs font-bold uppercase tracking-wide text-parchment-800 mb-1.5">
+                Outils utilisés et évolution de notre demande (à compléter) :
+              </label>
+              <textarea id="champ-outils" rows="3" class="w-full rounded-lg border border-parchment-300 bg-white p-3 text-sm text-parchment-900 focus:outline-none focus:ring-2 focus:ring-parchment-800" placeholder="[Outils utilisés : ex. Gemini / assistant conversationnel] — Expliquez ici comment vous avez formulé et précisé vos consignes...">[Outils utilisés : à compléter par les élèves] — Nous avons rédigé un prompt détaillé précisant le public scolaire, la distinction entre mouvements littéraires et genre gothique, ainsi que les auteurs obligatoires.</textarea>
+            </div>
+
+            <!-- Bloc 2 : Vérification des informations -->
+            <div class="p-5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <h3 class="font-serif text-lg font-bold text-parchment-900 mb-2">2. Vérification des informations et sources consultées</h3>
+              <p class="text-sm text-parchment-800 mb-3">
+                Les réponses générées par une IA doivent toujours être vérifiées (dates, attribution des œuvres, définitions littéraires). Aucune citation inventée n’a été intégrée. Indiquez ci-dessous ce que vous avez réellement vérifié et à l’aide de quelles sources fiables.
+              </p>
+              <label for="champ-verifications" class="block text-xs font-bold uppercase tracking-wide text-parchment-800 mb-1.5">
+                Informations vérifiées et sources (à compléter) :
+              </label>
+              <textarea id="champ-verifications" rows="3" class="w-full rounded-lg border border-parchment-300 bg-white p-3 text-sm text-parchment-900 focus:outline-none focus:ring-2 focus:ring-parchment-800" placeholder="[Informations vérifiées : dates de publication, auteurs, définitions] — [Sources : manuel de français, BnF Gallica, cours du professeur...]">[Informations vérifiées : à compléter par les élèves — ex. dates et œuvres de Hugo, Balzac, Zola, Walpole, Shelley] — [Comment nous les avons vérifiées : manuel scolaire de français, fiches de cours, portail de la BnF].</textarea>
+            </div>
+
+            <!-- Bloc 3 : Modifications et choix personnels -->
+            <div class="p-5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <h3 class="font-serif text-lg font-bold text-parchment-900 mb-2">3. Modifications et choix effectués par les élèves</h3>
+              <p class="text-sm text-parchment-800 mb-3">
+                Décrivez ici les éléments que vous avez relus, reformulés, corrigés ou adaptés pour rendre ce travail personnel et conforme aux attentes du cours.
+              </p>
+              <label for="champ-modifications" class="block text-xs font-bold uppercase tracking-wide text-parchment-800 mb-1.5">
+                Modifications apportées et choix personnels (à compléter) :
+              </label>
+              <textarea id="champ-modifications" rows="3" class="w-full rounded-lg border border-parchment-300 bg-white p-3 text-sm text-parchment-900 focus:outline-none focus:ring-2 focus:ring-parchment-800" placeholder="[Modifications apportées : reformulations, ajout d'exemples vus en classe, choix esthétiques...]">[Modifications apportées : à compléter par les élèves — ex. vérification de la nuance sur Guy de Maupassant entre réalisme et naturalisme, adaptation du vocabulaire pour l'oral].</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-parchment-900 text-parchment-200 py-10 border-t border-parchment-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <div>
+        <p class="font-serif font-bold text-parchment-50 text-base">Voyage au cœur des courants littéraires</p>
+        <p class="text-xs text-parchment-300 mt-1">Support éducatif dédié au Romantisme, au Réalisme, au Naturalisme et au Gothique littéraire.</p>
+      </div>
+      <nav aria-label="Navigation de pied de page" class="flex flex-wrap justify-center gap-4 text-xs">
+        <a href="#accueil" class="hover:text-white underline">Accueil</a>
+        <a href="#romantisme" class="hover:text-white underline">Romantisme</a>
+        <a href="#realisme" class="hover:text-white underline">Réalisme</a>
+        <a href="#naturalisme" class="hover:text-white underline">Naturalisme</a>
+        <a href="#gothique" class="hover:text-white underline">Gothique</a>
+        <a href="#comparaison" class="hover:text-white underline">Comparaison</a>
+        <a href="#demarche-ia" class="hover:text-white underline">Démarche IA</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts JavaScript pour l'interactivité accessible -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Gestion du menu mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Filtrage interactif du tableau de comparaison
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const comparisonRows = document.querySelectorAll('.comparison-row');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          // Mise à jour visuelle des boutons
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-parchment-900', 'text-white', 'font-semibold');
+            b.classList.add('bg-white', 'text-parchment-900', 'border', 'border-parchment-300', 'font-medium');
+          });
+          btn.classList.remove('bg-white', 'text-parchment-900', 'border', 'border-parchment-300', 'font-medium');
+          btn.classList.add('bg-parchment-900', 'text-white', 'font-semibold');
+
+          // Affichage / masquage des lignes du tableau
+          comparisonRows.forEach(row => {
+            const rowQuestion = row.getAttribute('data-question');
+            if (selectedFilter === 'all' || rowQuestion === selectedFilter) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. Sauvegarde locale et copie des notes de la démarche IA (sans alert())
+      const saveBtn = document.getElementById('save-notes-btn');
+      const copyBtn = document.getElementById('copy-notes-btn');
+      const statusBanner = document.getElementById('status-banner');
+      const champOutils = document.getElementById('champ-outils');
+      const champVerif = document.getElementById('champ-verifications');
+      const champModif = document.getElementById('champ-modifications');
+
+      function showStatusMessage(message) {
+        if (!statusBanner) return;
+        statusBanner.textContent = message;
+        statusBanner.classList.remove('hidden');
+        setTimeout(() => {
+          statusBanner.classList.add('hidden');
+        }, 4000);
+      }
+
+      // Restauration des notes enregistrées si présentes dans le navigateur
+      try {
+        const savedData = localStorage.getItem('demarche_ia_litterature');
+        if (savedData) {
+          const parsed = JSON.parse(savedData);
+          if (parsed.outils) champOutils.value = parsed.outils;
+          if (parsed.verif) champVerif.value = parsed.verif;
+          if (parsed.modif) champModif.value = parsed.modif;
+        }
+      } catch (e) {
+        // Ignorer si localStorage est restreint
+      }
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          try {
+            const payload = {
+              outils: champOutils.value,
+              verif: champVerif.value,
+              modif: champModif.value
+            };
+            localStorage.setItem('demarche_ia_litterature', JSON.stringify(payload));
+            showStatusMessage('Vos notes sur la démarche avec l’IA ont bien été enregistrées dans ce navigateur.');
+          } catch (e) {
+            showStatusMessage('Impossible d’enregistrer automatiquement : utilisez le bouton « Copier le bilan » pour conserver votre texte.');
+          }
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const texteComplet = [
+            'NOTRE DÉMARCHE AVEC L’IA',
+            '1. Outils utilisés et formulation du prompt :',
+            champOutils.value,
+            '',
+            '2. Informations vérifiées et sources :',
+            champVerif.value,
+            '',
+            '3. Modifications et choix des élèves :',
+            champModif.value
+          ].join('\n');
+
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = texteComplet;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'absolute';
+          tempTextarea.style.left = '-9999px';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          try {
+            document.execCommand('copy');
+            showStatusMessage('Le bilan de votre démarche avec l’IA a été copié dans le presse-papiers.');
+          } catch (err) {
+            showStatusMessage('La copie automatique a échoué. Vous pouvez sélectionner et copier le texte manuellement.');
+          }
+          document.body.removeChild(tempTextarea);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
